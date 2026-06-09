@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="ToyLibrary_NetBeans82_Working-impl" default="default" basedir="..">
+    <target name="-pre-init"/>
+    <target name="-init-private">
+        <property file="nbproject/private/private.properties"/>
+    </target>
+    <target name="-init-user">
+        <property file="${user.properties.file}"/>
+    </target>
+    <target name="-init-project">
+        <property file="nbproject/project.properties"/>
+    </target>
+    <target name="-do-init">
+        <property name="build.classes.dir" value="build/classes"/>
+        <property name="dist.dir" value="dist"/>
+        <property name="dist.jar" value="dist/ToyLibrary_NetBeans82_Working.jar"/>
+    </target>
+    <target name="-init-check"/>
+    <target name="init" depends="-pre-init,-init-private,-init-user,-init-project,-do-init,-init-check"/>
+    <target name="deps-jar" depends="init"/>
+    <target name="-pre-pre-compile" depends="init,deps-jar">
+        <mkdir dir="${build.classes.dir}"/>
+    </target>
+    <target name="-do-compile" depends="-pre-pre-compile">
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" source="${javac.source}" target="${javac.target}" includeantruntime="false" encoding="${source.encoding}"/>
+    </target>
+    <target name="compile" depends="-do-compile"/>
+    <target name="-pre-jar" depends="compile">
+        <mkdir dir="${dist.dir}"/>
+    </target>
+    <target name="-do-jar" depends="-pre-jar">
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+    <target name="jar" depends="-do-jar"/>
+    <target name="run" depends="compile">
+        <java classname="${main.class}" fork="true">
+            <classpath>
+                <pathelement path="${run.classpath}"/>
+            </classpath>
+        </java>
+    </target>
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+    <target name="default" depends="jar"/>
+</project>
